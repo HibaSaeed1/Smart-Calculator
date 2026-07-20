@@ -1,0 +1,12 @@
+# Compiled binaries
+*.exe
+*.out
+*.o
+calculator
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
