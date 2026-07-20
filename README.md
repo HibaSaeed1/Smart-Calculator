@@ -9,15 +9,16 @@ functions, unit conversion, simple interest, and bill splitting.
 
 ## Features
 
-- **Basic Arithmetic** — addition, subtraction, multiplication, division,
-  and the average of a list of numbers (using arrays)
-- **Scientific Functions** — square, square root, and power (exponent)
-- **Unit Converter** — Celsius ↔ Fahrenheit, kilometers ↔ miles
-- **Simple Interest Calculator** — computes interest from principal, rate,
-  and time
-- **Bill Splitter** — splits a total bill evenly across a number of people
-- Basic input validation (guards against non-numeric menu input and
-  division by zero)
+| Module | What it does |
+|---|---|
+| **Basic Arithmetic** | Addition, subtraction, multiplication, division, and average of a list of numbers (via arrays) |
+| **Scientific Functions** | Square, square root, and power (exponent) |
+| **Unit Converter** | Celsius ↔ Fahrenheit, kilometers ↔ miles |
+| **Simple Interest Calculator** | Computes interest from principal, rate, and time |
+| **Bill Splitter** | Splits a total bill evenly across a number of people |
+
+Also includes basic input validation — guards against non-numeric menu
+input and division by zero.
 
 ## Project Structure
 
@@ -26,19 +27,29 @@ smart-calculator/
 ├── src/
 │   └── calculator.c      # Main program source
 ├── Makefile              # Build/run/clean targets
-├── .github/workflows/    # CI: builds on every push/PR
+├── .github/workflows/    # CI: builds automatically on every push/PR
 ├── LICENSE
 └── README.md
 ```
 
-## Getting Started
+## Prerequisites
 
-### Prerequisites
+A C compiler is required (this project has no other dependencies).
 
-- A C compiler (`gcc` or `clang`)
-- `make` (optional, but recommended)
+- **macOS**: run `xcode-select --install` in Terminal
+- **Linux**: `sudo apt install build-essential` (or your distro's equivalent)
+- **Windows**: install [MSYS2](https://www.msys2.org/), then from the
+  **MSYS2 MinGW64** terminal run:
+  ```bash
+  pacman -S mingw-w64-x86_64-gcc
+  ```
+  Add `C:\msys64\mingw64\bin` to your Windows PATH so `gcc` is available
+  in PowerShell/VS Code as well.
 
-### Build & Run
+`make` is optional but recommended (included by default on macOS/Linux;
+comes with MSYS2 on Windows via `pacman -S make`).
+
+## Build & Run
 
 Using `make`:
 
@@ -55,8 +66,11 @@ gcc -Wall -Wextra -std=c11 -o calculator src/calculator.c -lm
 ./calculator
 ```
 
-> On Windows without `make`, you can compile with:
-> `gcc -o calculator.exe src/calculator.c -lm` and run `calculator.exe`.
+On Windows (PowerShell):
+```powershell
+gcc -o calculator.exe src/calculator.c -lm
+.\calculator.exe
+```
 
 ## Example
 
@@ -82,6 +96,12 @@ Choose operation: 1
 Enter two numbers: 4 5
 Result = 9.00
 ```
+
+## Continuous Integration
+
+Every push and pull request to `main` is automatically built via GitHub
+Actions (see `.github/workflows/build.yml`), so any change that breaks
+the build is caught immediately.
 
 ## Contributing
 
